@@ -36,8 +36,8 @@ fun iosSquircleShape(exponent: Double = 4.6, segments: Int = 48): Shape = Generi
         val theta = (2.0 * Math.PI * i) / segments
         val cosT = cos(theta)
         val sinT = sin(theta)
-        val x = w + w * sign(cosT) * abs(cosT).pow(2.0 / exponent).toFloat()
-        val y = h + h * sign(sinT) * abs(sinT).pow(2.0 / exponent).toFloat()
+        val x = w + w * sign(cosT).toFloat() * abs(cosT).pow(2.0 / exponent).toFloat()
+        val y = h + h * sign(sinT).toFloat() * abs(sinT).pow(2.0 / exponent).toFloat()
         if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
     }
     path.close()
