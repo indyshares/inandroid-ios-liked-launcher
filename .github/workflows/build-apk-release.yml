@@ -76,8 +76,10 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 --decode \
               > "$GITHUB_WORKSPACE/release.jks"
 
-            echo "RELEASE_STORE_FILE=$GITHUB_WORKSPACE/release.jks" \
-              >> "$GITHUB_ENV"
+            echo "RELEASE_STORE_FILE=$GITHUB_WORKSPACE/release.jks" >> "$GITHUB_ENV"
+            echo "RELEASE_STORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
 
             echo "Custom release signing configured."
           else
@@ -98,10 +100,6 @@ jobs:
           fi
 
       - name: Build Release APK
-        env:
-          RELEASE_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           gradle :app:assembleRelease \
             --no-daemon \
