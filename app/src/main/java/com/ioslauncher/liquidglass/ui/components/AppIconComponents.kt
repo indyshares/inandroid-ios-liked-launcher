@@ -419,12 +419,12 @@ fun DynamicIslandPill(
     Box(
         modifier = modifier
             .animateContentSize(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow))
-            .clip(RoundedCornerShape(if (expanded) 28.dp else 50))
+            .clip(RoundedCornerShape(if (expanded) 28.dp else 50.dp))
             .background(Color(0xFF050507))
             .border(
                 width = 0.8.dp,
                 color = Color.White.copy(alpha = 0.16f),
-                shape = RoundedCornerShape(if (expanded) 28.dp else 50)
+                shape = RoundedCornerShape(if (expanded) 28.dp else 50.dp)
             )
             .clickable { expanded = !expanded }
             .padding(
