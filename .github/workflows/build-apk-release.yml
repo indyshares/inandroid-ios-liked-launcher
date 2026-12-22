@@ -81,7 +81,20 @@ jobs:
 
             echo "Custom release signing configured."
           else
-            echo "Using debug signing fallback."
+            # Create a CI-only signing key so the release variant can be built
+            # even when no permanent keystore secrets have been configured.
+            keytool -genkeypair -v \
+              -keystore "$GITHUB_WORKSPACE/ci-debug.jks" \
+              -storepass android -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+
+            echo "RELEASE_STORE_FILE=$GITHUB_WORKSPACE/ci-debug.jks" >> "$GITHUB_ENV"
+            echo "RELEASE_STORE_PASSWORD=android" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_ALIAS=androiddebugkey" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_PASSWORD=android" >> "$GITHUB_ENV"
+            echo "Using CI-generated signing key (not for production updates)."
           fi
 
       - name: Build Release APK
