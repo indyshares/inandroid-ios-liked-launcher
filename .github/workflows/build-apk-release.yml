@@ -33,20 +33,19 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      # Override setup-android's obsolete default "tools" package.
+      # setup-android parses this input by spaces, not by newlines.
+      # Keep this as one package to avoid passing a malformed package name.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+          packages: platform-tools
           accept-android-sdk-licenses: true
 
-      - name: Configure Android SDK
+      - name: Install required Android SDK packages
         run: |
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
           sdkmanager --list_installed
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - name: Set up Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
