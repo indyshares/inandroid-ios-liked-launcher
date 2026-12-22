@@ -113,7 +113,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         val result = mutableListOf<List<HomeItem>>()
 
         // Put a smart starter folder at end of page 1 if there are enough apps
-        val firstBatch = remaining.take(15).map {
+        val firstBatch: MutableList<HomeItem> = remaining.take(15).map {
             HomeItem.AppShortcut(id = "app_${it.id}", appId = it.id)
         }.toMutableList()
 
