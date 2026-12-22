@@ -35,7 +35,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.CellularAlt
+import androidx.compose.material.icons.rounded.SignalCellularAlt
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
@@ -389,7 +389,7 @@ fun ControlCenterOverlay(
                             onClick = onToggleAirplane
                         )
                         ControlCircleButton(
-                            icon = Icons.Rounded.CellularAlt,
+                            icon = Icons.Rounded.SignalCellularAlt,
                             active = true,
                             activeColor = Color(0xFF34D399),
                             onClick = onOpenWifi
