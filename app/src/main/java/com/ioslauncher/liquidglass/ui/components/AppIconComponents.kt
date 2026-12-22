@@ -75,7 +75,6 @@ import com.ioslauncher.liquidglass.ui.theme.IosFolderShape
 import com.ioslauncher.liquidglass.ui.theme.IosIconShape
 import com.ioslauncher.liquidglass.ui.theme.liquidGlass
 
-@Composable
 fun buildIconColorFilter(settings: LiquidGlassSettings): ColorFilter? {
     return when (settings.iconAppearance) {
         IconAppearance.DEFAULT -> null
